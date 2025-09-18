@@ -1,0 +1,169 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+Your applications – Track my application – GOV.UK
+{% endblock %}
+
+{% block content %}
+
+<h1 class="govuk-heading-l">Your applications</h1>
+<p class="govuk-body">You can check the progress of your applications and take action if we need more information.</p>
+
+<hr class="govuk-section-break govuk-section-break--m govuk-section-break">
+
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-one-third">
+    <div class="moj-filter" data-module="moj-filter">
+      <div class="moj-filter__header">
+        <div class="moj-filter__header-title">
+          <h2 class="govuk-heading-m">Filter</h2>
+        </div>
+      </div>
+      <div class="moj-filter__content">
+        <form action="/filtered-results" method="get">
+          <div class="moj-filter__options">
+            <div class="govuk-form-group">
+              <label class="govuk-label govuk-label--m" for="keywords">
+                Keywords
+              </label>
+              <input class="govuk-input" id="keywords" name="keywords" type="text">
+            </div>
+            <div class="govuk-form-group">
+              <fieldset class="govuk-fieldset">
+                <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
+                  Type
+                </legend>
+                <div class="govuk-checkboxes govuk-checkboxes--small" data-module="govuk-checkboxes">
+                  <div class="govuk-checkboxes__item">
+                    <input class="govuk-checkboxes__input" id="type-passport" name="type" type="checkbox"
+                      value="passport">
+                    <label class="govuk-label govuk-checkboxes__label" for="type-passport">
+                      Passport (2)
+                    </label>
+                  </div>
+                  <div class="govuk-checkboxes__item">
+                    <input class="govuk-checkboxes__input" id="type-visa" name="type" type="checkbox" value="visa">
+                    <label class="govuk-label govuk-checkboxes__label" for="type-visa">
+                      Visa (1)
+                    </label>
+                  </div>
+                  <div class="govuk-checkboxes__item">
+                    <input class="govuk-checkboxes__input" id="type-other" name="type" type="checkbox" value="other">
+                    <label class="govuk-label govuk-checkboxes__label" for="type-other">
+                      Other (3)
+                    </label>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+            <div class="govuk-form-group">
+              <fieldset class="govuk-fieldset">
+                <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
+                  Status
+                </legend>
+                <div class="govuk-checkboxes govuk-checkboxes--small" data-module="govuk-checkboxes">
+
+                  <div class="govuk-checkboxes__item">
+                    <input class="govuk-checkboxes__input" id="status-inprogress" name="status" type="checkbox"
+                      value="inprogress">
+                    <label class="govuk-label govuk-checkboxes__label" for="status-inprogress">
+                      In progress (3)
+                    </label>
+                  </div>
+                  <div class="govuk-checkboxes__item">
+                    <input class="govuk-checkboxes__input" id="status-awaiting" name="status" type="checkbox"
+                      value="inprogress">
+                    <label class="govuk-label govuk-checkboxes__label" for="status-awaiting">
+                      Awaiting documents (1)
+                    </label>
+                  </div>
+                  <div class="govuk-checkboxes__item">
+                    <input class="govuk-checkboxes__input" id="status-complete" name="status" type="checkbox"
+                      value="complete">
+                    <label class="govuk-label govuk-checkboxes__label" for="status-complete">
+                      Completed (1)
+                    </label>
+                  </div>
+                  <div class="govuk-checkboxes__item">
+                    <input class="govuk-checkboxes__input" id="status-incomplete" name="status" type="checkbox"
+                      value="incomplete">
+                    <label class="govuk-label govuk-checkboxes__label" for="status-incomplete">
+                      Rejected (2)
+                    </label>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+            <button type="submit" class="govuk-button govuk-!-margin-top-3" data-module="govuk-button"
+              data-test-id="submit-button">
+              Apply filters
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </div>
+  <div class="govuk-grid-column-two-thirds">
+    <h2 class="govuk-heading-s">Applications in progress (3)</h2>
+    <table class="govuk-table">
+      <thead class="govuk-table__head">
+        <tr class="govuk-table__row">
+          <th scope="col" class="govuk-table__header">Reference</th>
+          <th scope="col" class="govuk-table__header">Type</th>
+          <th scope="col" class="govuk-table__header">Status</th>
+        </tr>
+      </thead>
+      <tbody class="govuk-table__body">
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell"><a href="/PEX1234567" class="govuk-link">PEX1234567</a></td>
+          <td class="govuk-table__cell">Passport application</td>
+          <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--red">Awaiting documents</strong></td>
+        </tr>
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell"><a href="#" class="govuk-link">V1234567</a></td>
+          <td class="govuk-table__cell">Visa application</td>
+          <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">In progress</strong></td>
+        </tr>
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell"><a href="#" class="govuk-link">UC9876543</a></td>
+          <td class="govuk-table__cell">Universal Credit claim</td>
+          <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--blue">In progress</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 class="govuk-heading-s">Completed applications (3)</h2>
+    <table class="govuk-table">
+      <thead class="govuk-table__head">
+        <tr class="govuk-table__row">
+          <th scope="col" class="govuk-table__header">Reference</th>
+          <th scope="col" class="govuk-table__header">Type</th>
+          <th scope="col" class="govuk-table__header">Status</th>
+        </tr>
+      </thead>
+      <tbody class="govuk-table__body">
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell"><a href="#" class="govuk-link">PEX9876543</a></td>
+          <td class="govuk-table__cell">Passport application</td>
+          <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Rejected</strong></td>
+        </tr>
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell"><a href="#" class="govuk-link">DL9876543</a></td>
+          <td class="govuk-table__cell">Driving licence application</td>
+          <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Rejected</strong></td>
+        </tr>
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell"><a href="#" class="govuk-link">SF1234567</a></td>
+          <td class="govuk-table__cell">Student finance application</td>
+          <td class="govuk-table__cell"><strong class="govuk-tag govuk-tag--grey">Completed</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    </table>
+  </div>
+</div>
+
+{% endblock %}

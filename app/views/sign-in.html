@@ -1,0 +1,43 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+Your applications – Track my application – GOV.UK
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">Sign in</h1>
+
+    <div class="govuk-inset-text">
+      You can find your application reference number in the confirmation email we sent you.
+    </div>
+
+
+    <form action="/applicant-details" method="POST" autocomplete="off" novalidate="true" spellcheck="false">
+
+      <div class="govuk-form-group">
+        <label class="govuk-label" for="email">
+          Application reference
+        </label>
+        <div id="reference-hint" class="govuk-hint">
+          For example PEX 123 456 7890
+        </div>
+        <input class="govuk-input govuk-!-width-one-half" id="reference" name="reference" type="text"
+          aria-describedby="reference-hint" maxlength="16">
+      </div>
+
+      <button type="submit" data-prevent-double-click="true" class="govuk-button button" data-module="govuk-button"
+        data-govuk-button-init="">
+        Continue
+      </button>
+
+      <input type="hidden" name="x-csrf-token" value="v1bcVggp-MBS-T7RXINjAnwT50wEn9LbxrNE">
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

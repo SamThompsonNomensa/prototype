@@ -1,0 +1,103 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+Passport application PEX1234567 – Track my application – GOV.UK
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">Passport application PEX1234567</h1>
+
+    <div class="govuk-warning-text govuk-!-margin-bottom-6">
+      <span class="govuk-warning-text__icon" aria-hidden="true">!</span>
+      <strong class="govuk-warning-text__text">
+        The proof of address you sent previously was out of date.
+      </strong>
+    </div>
+
+    <fieldset class="govuk-fieldset" aria-describedby="upload-instructions">
+      <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
+        Upload your proof of address
+      </legend>
+
+      <div id="upload-instructions" class="govuk-hint">
+        <p class="govuk-body">
+          To help us process your application, make sure you provide the following:
+        </p>
+        <ul class="govuk-list govuk-list--bullet">
+          <li>provide a utility bill or bank statement dated within the last 6 months.</li>
+          <li>upload your proof of address by <strong>30 September 2025</strong> to avoid delays.</li>
+        </ul>
+        <p class="govuk-body">Files must be in PDF, JPG, or PNG format and no larger than 2MB.</p>
+      </div>
+
+
+
+      <form action="/upload-documents" method="post" enctype="multipart/form-data">
+        <div class="govuk-form-group">
+          <label class="govuk-label" for="file-upload-1">
+            Choose a file to upload
+          </label>
+          <input class="govuk-file-upload" id="file-upload-1" name="file-upload-1" type="file">
+        </div>
+
+        <button class="govuk-button" data-module="govuk-button">
+          Continue
+        </button>
+      </form>
+    </fieldset>
+
+    <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+    <h3 class="govuk-heading-m">If you cannot upload your documents</h3>
+    <p class="govuk-body">Send them by post to:</p>
+
+    <div class="govuk-inset-text">
+      HM Passport Office<br>
+      Document Processing Centre<br>
+      123 Example Street<br>
+      London<br>
+      SW1A 1AA
+    </div>
+
+
+    <p class="govuk-body">If you need help, call the Passport Adviceline: 0300 222 0000</p>
+
+    <hr class="govuk-section-break govuk-section-break--xl govuk-section-break--visible">
+
+    <h2 class="govuk-heading-m">Application history</h2>
+
+    <table class="govuk-table">
+      <thead class="govuk-table__head">
+        <tr class="govuk-table__row">
+          <th scope="col" class="govuk-table__header">Stage</th>
+          <th scope="col" class="govuk-table__header">Status</th>
+          <th scope="col" class="govuk-table__header">Date</th>
+        </tr>
+      </thead>
+      <tbody class="govuk-table__body">
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">1</td>
+          <td class="govuk-table__cell">Application received</td>
+          <td class="govuk-table__cell">01/09/2025</td>
+        </tr>
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">2</td>
+          <td class="govuk-table__cell">Application processed</td>
+          <td class="govuk-table__cell">11/09/2025</td>
+        </tr>
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">3</td>
+          <td class="govuk-table__cell"><strong>Further documents required</strong></td>
+          <td class="govuk-table__cell">13/09/2025</td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+</div>
+
+{% endblock %}

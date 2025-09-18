@@ -1,0 +1,81 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+Your applications – Track my application – GOV.UK
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">Applicants details</h1>
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+
+        <form action="/dashboard" method="POST" autocomplete="off" novalidate="true" spellcheck="false">
+
+          <div class="govuk-form-group">
+            <label class="govuk-label" for="email">
+              Email address
+            </label>
+            <input class="govuk-input" id="email" name="email" type="email" spellcheck="false"
+              aria-describedby="email-hint" autocomplete="email">
+          </div>
+
+          <div class="govuk-form-group">
+            <fieldset class="govuk-fieldset" role="group" aria-describedby="date-of-birth-hint"
+              id="date-of-birth-fieldset">
+              <label class="govuk-label" for="email">
+                Date of birth
+              </label>
+              <div id="date-of-birth-hint" class="govuk-hint">
+                For example, 31 08 1970
+              </div>
+              <div class="govuk-date-input" id="date-of-birth">
+                <div class="govuk-date-input__item">
+                  <div class="govuk-form-group">
+                    <label class="govuk-label govuk-date-input__label" for="date-of-birth-day">
+                      Day
+                    </label>
+                    <input class="govuk-input govuk-date-input__input govuk-input--width-2" id="date-of-birth-day"
+                      name="date-of-birth-day" type="text" pattern="[0-9]*" inputmode="numeric" maxlength="2"
+                      autocomplete="bday-day">
+                  </div>
+                </div>
+                <div class="govuk-date-input__item">
+                  <div class="govuk-form-group">
+                    <label class="govuk-label govuk-date-input__label" for="date-of-birth-month">
+                      Month
+                    </label>
+                    <input class="govuk-input govuk-date-input__input govuk-input--width-2" id="date-of-birth-month"
+                      name="date-of-birth-month" type="text" pattern="[0-9]*" inputmode="numeric" maxlength="2"
+                      autocomplete="bday-month">
+                  </div>
+                </div>
+                <div class="govuk-date-input__item">
+                  <div class="govuk-form-group">
+                    <label class="govuk-label govuk-date-input__label" for="date-of-birth-year">
+                      Year
+                    </label>
+                    <input class="govuk-input govuk-date-input__input govuk-input--width-4" id="date-of-birth-year"
+                      name="date-of-birth-year" type="text" pattern="[0-9]*" inputmode="numeric" maxlength="4"
+                      autocomplete="bday-year">
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+          </div>
+
+          <button type="submit" data-prevent-double-click="true" class="govuk-button button" data-module="govuk-button"
+            data-govuk-button-init="">
+            Continue
+          </button>
+
+          <input type="hidden" name="x-csrf-token" value="7OvmNyCf-QI93Wp9okwplFz6EjHAwEV1lIio">
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
