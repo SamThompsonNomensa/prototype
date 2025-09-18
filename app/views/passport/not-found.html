@@ -1,0 +1,93 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+Application not found - GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/passport/track"
+  }) }}
+{% endblock %}
+
+{% block mainContent %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-xl">Application not found</h1>
+
+    <p class="govuk-body">We couldn't find a passport application with that reference number.</p>
+
+    <div class="govuk-error-summary" aria-labelledby="error-summary-title" role="alert" tabindex="-1" data-module="govuk-error-summary">
+      <h2 class="govuk-error-summary__title" id="error-summary-title">
+        There is a problem
+      </h2>
+      <div class="govuk-error-summary__body">
+        <ul class="govuk-list govuk-error-summary__list">
+          <li>
+            <a href="#reference">Check your reference number and try again</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 class="govuk-heading-m">What to check</h2>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>Make sure you've entered the reference number correctly</li>
+      <li>Check that you're tracking the right type of application (online vs Post Office)</li>
+      <li>Wait a few days if you've just applied - it may take time to appear in our system</li>
+    </ul>
+
+    <h2 class="govuk-heading-m">Try again</h2>
+
+    <form action="/passport/track" method="post" novalidate>
+
+      {{ govukInput({
+        label: {
+          text: "Application reference",
+          classes: "govuk-label--m",
+          isPageHeading: false
+        },
+        hint: {
+          text: "This is the reference number you received when you applied. It usually starts with 'PEX' or 'POD'."
+        },
+        id: "reference",
+        name: "reference",
+        classes: "govuk-input--width-20",
+        errorMessage: {
+          text: "Enter a valid reference number"
+        }
+      }) }}
+
+      {{ govukButton({
+        text: "Track application"
+      }) }}
+
+    </form>
+
+    <h2 class="govuk-heading-m">Need help?</h2>
+
+    <p class="govuk-body">If you're still having trouble, contact the Passport Adviceline:</p>
+
+    <p class="govuk-body">
+      <strong>Passport Adviceline</strong><br>
+      Telephone: 0300 222 0000<br>
+      From outside the UK: +44 (0)300 222 0000<br>
+      Textphone: 18001 0300 222 0222<br>
+      Monday to Friday, 8am to 8pm<br>
+      Saturday, Sunday and UK bank holidays, 9am to 5:30pm
+    </p>
+
+    <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+    <p class="govuk-body">
+      <a class="govuk-link" href="/">Track another application</a>
+    </p>
+
+  </div>
+</div>
+
+{% endblock %}

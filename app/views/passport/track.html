@@ -1,0 +1,80 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+Track your passport application - GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/"
+  }) }}
+{% endblock %}
+
+{% block mainContent %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-xl">Track your passport application</h1>
+
+    <p class="govuk-body">Enter your application reference to check the status of your passport application.</p>
+
+    <div class="govuk-inset-text">
+      <p><strong>Test references:</strong></p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>PEX123456789 - Processing status</li>
+        <li>POD987654321 - Approved status</li>
+      </ul>
+    </div>
+
+    <form action="/passport/track" method="post" novalidate>
+
+      {{ govukInput({
+        label: {
+          text: "Application reference",
+          classes: "govuk-label--m",
+          isPageHeading: false
+        },
+        hint: {
+          text: "This is the reference number you received when you applied. It usually starts with 'PEX' or 'POD'."
+        },
+        id: "reference",
+        name: "reference",
+        classes: "govuk-input--width-20"
+      }) }}
+
+      {{ govukButton({
+        text: "Track application"
+      }) }}
+
+    </form>
+
+    <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+    <h2 class="govuk-heading-m">How to track your application</h2>
+
+    <p class="govuk-body">The way you track your passport application depends on how you applied:</p>
+
+    <h3 class="govuk-heading-s">If you applied online with a digital photo</h3>
+    <p class="govuk-body">You can track your application immediately if your application reference begins with 'PEX'.</p>
+
+    <h3 class="govuk-heading-s">If you applied at the Post Office</h3>
+    <p class="govuk-body">After applying at a Post Office branch you can track your application if your reference begins with 'POD'.</p>
+
+    <h3 class="govuk-heading-s">If you filled in a paper form</h3>
+    <p class="govuk-body">Call the Passport Adviceline to track your application if you applied by filling in a paper form.</p>
+
+    <p class="govuk-body">
+      <strong>Passport Adviceline</strong><br>
+      Telephone: 0300 222 0000<br>
+      From outside the UK: +44 (0)300 222 0000<br>
+      Textphone: 18001 0300 222 0222<br>
+      Monday to Friday, 8am to 8pm<br>
+      Saturday, Sunday and UK bank holidays, 9am to 5:30pm
+    </p>
+
+  </div>
+</div>
+
+{% endblock %}

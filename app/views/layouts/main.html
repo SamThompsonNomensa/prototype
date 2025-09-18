@@ -1,0 +1,10 @@
+{% extends "layout.html" %}
+
+{% block content %}
+  <div class="govuk-width-container">
+    <main class="govuk-main-wrapper" id="main-content" role="main">
+      {% block beforeContent %}{% endblock %}
+      {% block mainContent %}{% endblock %}
+    </main>
+  </div>
+{% endblock %}

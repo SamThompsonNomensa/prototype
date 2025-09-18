@@ -1,0 +1,82 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+Track your benefit claim - GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/"
+  }) }}
+{% endblock %}
+
+{% block mainContent %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-xl">Track your benefit claim</h1>
+
+    <p class="govuk-body">Enter your claim reference to check the status of your benefit claim.</p>
+
+    <div class="govuk-inset-text">
+      <p><strong>Test reference:</strong></p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>BEN123456789 - Under review status</li>
+      </ul>
+    </div>
+
+    <form action="/benefits/track" method="post" novalidate>
+
+      {{ govukInput({
+        label: {
+          text: "Claim reference",
+          classes: "govuk-label--m",
+          isPageHeading: false
+        },
+        hint: {
+          text: "This is the reference number you received when you made your claim. It usually starts with 'BEN'."
+        },
+        id: "reference",
+        name: "reference",
+        classes: "govuk-input--width-20"
+      }) }}
+
+      {{ govukButton({
+        text: "Track claim"
+      }) }}
+
+    </form>
+
+    <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+    <h2 class="govuk-heading-m">About benefit claims</h2>
+
+    <p class="govuk-body">Benefit claims are processed by the Department for Work and Pensions (DWP). Processing times vary depending on the type of benefit and your circumstances.</p>
+
+    <h3 class="govuk-heading-s">Common benefit types</h3>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>Universal Credit</li>
+      <li>Employment and Support Allowance (ESA)</li>
+      <li>Personal Independence Payment (PIP)</li>
+      <li>Jobseeker's Allowance (JSA)</li>
+      <li>Carer's Allowance</li>
+    </ul>
+
+    <h3 class="govuk-heading-s">Need help?</h3>
+
+    <p class="govuk-body">If you have questions about your benefit claim, contact the DWP:</p>
+
+    <p class="govuk-body">
+      <strong>Universal Credit helpline</strong><br>
+      Telephone: 0800 328 5644<br>
+      Textphone: 0800 328 1344<br>
+      Monday to Friday, 8am to 6pm
+    </p>
+
+  </div>
+</div>
+
+{% endblock %}

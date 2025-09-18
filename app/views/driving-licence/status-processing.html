@@ -1,0 +1,82 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+Your driving licence application is being processed - GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/driving-licence/track"
+  }) }}
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <div class="govuk-panel govuk-panel--confirmation">
+      <h1 class="govuk-panel__title">
+        Application found
+      </h1>
+      <div class="govuk-panel__body">
+        Reference: DL123456789
+      </div>
+    </div>
+
+    <h2 class="govuk-heading-m">Your driving licence application is being processed</h2>
+
+    <p class="govuk-body">We received your application on 12 January 2024 and it's currently being processed by the DVLA.</p>
+
+    <div class="govuk-inset-text">
+      <p><strong>Application type:</strong> First driving licence</p>
+      <p><strong>Date submitted:</strong> 12 January 2024</p>
+      <p><strong>Current status:</strong> Being processed</p>
+    </div>
+
+    <h3 class="govuk-heading-s">What happens next</h3>
+
+    <p class="govuk-body">We'll process your application and send your driving licence to your address. This usually takes:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>up to 1 week for online applications</li>
+      <li>up to 3 weeks for paper applications</li>
+    </ul>
+
+    <h3 class="govuk-heading-s">Your driving licence will be sent to</h3>
+
+    <div class="govuk-inset-text">
+      <p>
+        <strong>John Smith</strong><br>
+        123 Main Street<br>
+        London<br>
+        SW1A 1AA
+      </p>
+    </div>
+
+    <h3 class="govuk-heading-s">If you need to change your address</h3>
+
+    <p class="govuk-body">Contact the DVLA immediately if you need to change your delivery address:</p>
+
+    <p class="govuk-body">
+      <strong>DVLA contact centre</strong><br>
+      Telephone: 0300 790 6801<br>
+      Monday to Friday, 8am to 7pm<br>
+      Saturday, 8am to 2pm
+    </p>
+
+    <h3 class="govuk-heading-s">Track your delivery</h3>
+
+    <p class="govuk-body">Once your driving licence is dispatched, you'll receive a tracking number to follow its delivery progress.</p>
+
+    <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+    <p class="govuk-body">
+      <a class="govuk-link" href="/">Track another application</a>
+    </p>
+
+  </div>
+</div>
+
+{% endblock %}

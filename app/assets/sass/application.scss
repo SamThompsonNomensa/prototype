@@ -1,0 +1,35 @@
+//
+// For guidance on how to add CSS and SCSS see:
+// https://prototype-kit.service.gov.uk/docs/adding-css-javascript-and-images
+//
+
+// Custom styles for the prototype
+.app-related-items {
+  border-top: 2px solid #1d70b8;
+  padding-top: 10px;
+}
+
+.app-related-items .govuk-heading-m {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.app-related-items .govuk-list {
+  margin-bottom: 0;
+}
+
+// Status indicators
+.status-processing {
+  color: #d4351c;
+  font-weight: bold;
+}
+
+.status-approved {
+  color: #00703c;
+  font-weight: bold;
+}
+
+.status-under-review {
+  color: #f47738;
+  font-weight: bold;
+}

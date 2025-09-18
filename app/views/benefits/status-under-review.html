@@ -1,0 +1,75 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+Your benefit claim is under review - GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/benefits/track"
+  }) }}
+{% endblock %}
+
+{% block mainContent %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <div class="govuk-panel govuk-panel--confirmation">
+      <h1 class="govuk-panel__title">
+        Claim found
+      </h1>
+      <div class="govuk-panel__body">
+        Reference: BEN123456789
+      </div>
+    </div>
+
+    <h2 class="govuk-heading-m">Your benefit claim is under review</h2>
+
+    <p class="govuk-body">We received your claim on 10 January 2024 and it's currently being reviewed by a case manager.</p>
+
+    <div class="govuk-inset-text">
+      <p><strong>Claim type:</strong> Universal Credit</p>
+      <p><strong>Date submitted:</strong> 10 January 2024</p>
+      <p><strong>Current status:</strong> Under review</p>
+    </div>
+
+    <h3 class="govuk-heading-s">What happens next</h3>
+
+    <p class="govuk-body">A case manager will review your claim and may contact you if they need more information. This usually takes:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>up to 5 working days for simple claims</li>
+      <li>up to 2 weeks for more complex claims</li>
+    </ul>
+
+    <h3 class="govuk-heading-s">If you need to provide more information</h3>
+
+    <p class="govuk-body">You can upload documents or provide additional information through your Universal Credit account:</p>
+
+    <p class="govuk-body">
+      <a class="govuk-link" href="https://www.gov.uk/sign-in-universal-credit">Sign in to your Universal Credit account</a>
+    </p>
+
+    <h3 class="govuk-heading-s">Need help?</h3>
+
+    <p class="govuk-body">If you have questions about your claim, contact the Universal Credit helpline:</p>
+
+    <p class="govuk-body">
+      <strong>Universal Credit helpline</strong><br>
+      Telephone: 0800 328 5644<br>
+      Textphone: 0800 328 1344<br>
+      Monday to Friday, 8am to 6pm
+    </p>
+
+    <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+    <p class="govuk-body">
+      <a class="govuk-link" href="/">Track another application</a>
+    </p>
+
+  </div>
+</div>
+
+{% endblock %}

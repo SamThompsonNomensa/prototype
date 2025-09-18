@@ -1,0 +1,84 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+Your passport application is being processed - GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/passport/track"
+  }) }}
+{% endblock %}
+
+{% block mainContent %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <div class="govuk-panel govuk-panel--confirmation">
+      <h1 class="govuk-panel__title">
+        Application found
+      </h1>
+      <div class="govuk-panel__body">
+        Reference: PEX123456789
+      </div>
+    </div>
+
+    <h2 class="govuk-heading-m">Your passport application is being processed</h2>
+
+    <p class="govuk-body">We received your application on 15 January 2024 and it's currently being processed.</p>
+
+    <div class="govuk-warning-text">
+      <span class="govuk-warning-text__icon" aria-hidden="true">!</span>
+      <strong class="govuk-warning-text__text">
+        <span class="govuk-warning-text__assistive">Warning</span>
+        Do not book travel until you have received your passport.
+      </strong>
+    </div>
+
+    <h3 class="govuk-heading-s">What happens next</h3>
+
+    <p class="govuk-body">We'll process your application and let you know when it's ready. This usually takes:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>up to 3 weeks for online applications</li>
+      <li>up to 6 weeks for paper applications</li>
+    </ul>
+
+    <h3 class="govuk-heading-s">If you need your passport urgently</h3>
+
+    <p class="govuk-body">You can upgrade your application to get your passport faster:</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li><strong>1 week Fast Track</strong> - £155 (online) or £142 (paper)</li>
+      <li><strong>1 day Premium</strong> - £193 (online only)</li>
+    </ul>
+
+    <p class="govuk-body">
+      <a class="govuk-link" href="https://www.gov.uk/get-a-passport-urgently">Get a passport urgently</a>
+    </p>
+
+    <h3 class="govuk-heading-s">Need help?</h3>
+
+    <p class="govuk-body">If you have questions about your application, contact the Passport Adviceline:</p>
+
+    <p class="govuk-body">
+      <strong>Passport Adviceline</strong><br>
+      Telephone: 0300 222 0000<br>
+      From outside the UK: +44 (0)300 222 0000<br>
+      Textphone: 18001 0300 222 0222<br>
+      Monday to Friday, 8am to 8pm<br>
+      Saturday, Sunday and UK bank holidays, 9am to 5:30pm
+    </p>
+
+    <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+    <p class="govuk-body">
+      <a class="govuk-link" href="/">Track another application</a>
+    </p>
+
+  </div>
+</div>
+
+{% endblock %}

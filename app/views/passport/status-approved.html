@@ -1,0 +1,76 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+Your passport is ready - GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/passport/track"
+  }) }}
+{% endblock %}
+
+{% block mainContent %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <div class="govuk-panel govuk-panel--confirmation">
+      <h1 class="govuk-panel__title">
+        Your passport is ready
+      </h1>
+      <div class="govuk-panel__body">
+        Reference: POD987654321
+      </div>
+    </div>
+
+    <h2 class="govuk-heading-m">Your passport has been approved</h2>
+
+    <p class="govuk-body">Your passport application was approved on 20 January 2024 and your passport is ready for collection or delivery.</p>
+
+    <div class="govuk-inset-text">
+      <p><strong>Collection or delivery details:</strong></p>
+      <p>Your passport will be delivered to the address you provided within 2 working days.</p>
+    </div>
+
+    <h3 class="govuk-heading-s">What you need to do</h3>
+
+    <p class="govuk-body">You don't need to do anything. Your passport will be delivered to:</p>
+
+    <div class="govuk-inset-text">
+      <p>
+        <strong>John Smith</strong><br>
+        123 Main Street<br>
+        London<br>
+        SW1A 1AA
+      </p>
+    </div>
+
+    <h3 class="govuk-heading-s">If you need to change delivery details</h3>
+
+    <p class="govuk-body">Contact the Passport Adviceline immediately if you need to change your delivery address:</p>
+
+    <p class="govuk-body">
+      <strong>Passport Adviceline</strong><br>
+      Telephone: 0300 222 0000<br>
+      From outside the UK: +44 (0)300 222 0000<br>
+      Textphone: 18001 0300 222 0222<br>
+      Monday to Friday, 8am to 8pm<br>
+      Saturday, Sunday and UK bank holidays, 9am to 5:30pm
+    </p>
+
+    <h3 class="govuk-heading-s">Track your delivery</h3>
+
+    <p class="govuk-body">Once your passport is dispatched, you'll receive a tracking number to follow its delivery progress.</p>
+
+    <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+    <p class="govuk-body">
+      <a class="govuk-link" href="/">Track another application</a>
+    </p>
+
+  </div>
+</div>
+
+{% endblock %}

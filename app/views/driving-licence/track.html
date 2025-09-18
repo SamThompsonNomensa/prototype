@@ -1,0 +1,90 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+Track your driving licence application - GOV.UK
+{% endblock %}
+
+{% block beforeContent %}
+  {{ govukBackLink({
+    text: "Back",
+    href: "/"
+  }) }}
+{% endblock %}
+
+{% block mainContent %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-xl">Track your driving licence application</h1>
+
+    <p class="govuk-body">Enter your application reference to check the status of your driving licence application.</p>
+
+    <div class="govuk-inset-text">
+      <p><strong>Test reference:</strong></p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>DL123456789 - Processing status</li>
+      </ul>
+    </div>
+
+    <form action="/driving-licence/track" method="post" novalidate>
+
+      {{ govukInput({
+        label: {
+          text: "Application reference",
+          classes: "govuk-label--m",
+          isPageHeading: false
+        },
+        hint: {
+          text: "This is the reference number you received when you applied. It usually starts with 'DL'."
+        },
+        id: "reference",
+        name: "reference",
+        classes: "govuk-input--width-20"
+      }) }}
+
+      {{ govukButton({
+        text: "Track application"
+      }) }}
+
+    </form>
+
+    <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+    <h2 class="govuk-heading-m">About driving licence applications</h2>
+
+    <p class="govuk-body">Driving licence applications are processed by the Driver and Vehicle Licensing Agency (DVLA). Processing times vary depending on the type of application.</p>
+
+    <h3 class="govuk-heading-s">Common application types</h3>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>First driving licence</li>
+      <li>Renewal of driving licence</li>
+      <li>Replacement of lost or stolen licence</li>
+      <li>Change of address</li>
+      <li>Medical review</li>
+    </ul>
+
+    <h3 class="govuk-heading-s">Processing times</h3>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>Online applications: up to 1 week</li>
+      <li>Paper applications: up to 3 weeks</li>
+      <li>Medical applications: up to 6 weeks</li>
+    </ul>
+
+    <h3 class="govuk-heading-s">Need help?</h3>
+
+    <p class="govuk-body">If you have questions about your driving licence application, contact the DVLA:</p>
+
+    <p class="govuk-body">
+      <strong>DVLA contact centre</strong><br>
+      Telephone: 0300 790 6801<br>
+      Monday to Friday, 8am to 7pm<br>
+      Saturday, 8am to 2pm
+    </p>
+
+  </div>
+</div>
+
+{% endblock %}

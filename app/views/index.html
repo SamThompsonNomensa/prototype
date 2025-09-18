@@ -1,0 +1,120 @@
+{% extends "layouts/main.html" %}
+
+{% block pageTitle %}
+Track your application - GOV.UK
+{% endblock %}
+
+{% block mainContent %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-xl">Track your application</h1>
+
+    <p class="govuk-body-l">Find out the status of your government service applications, such as passport applications or benefit claims.</p>
+
+    <div class="govuk-inset-text">
+      <p>This is a prototype service. It demonstrates how citizens could track multiple government service applications in one place.</p>
+    </div>
+
+    <h2 class="govuk-heading-m">What service are you tracking?</h2>
+
+    <form action="/select-service" method="post" novalidate>
+
+      {{ govukRadios({
+        name: "service",
+        fieldset: {
+          legend: {
+            text: "Select the service you want to track",
+            isPageHeading: false,
+            classes: "govuk-fieldset__legend--m"
+          }
+        },
+        items: [
+          {
+            value: "passport",
+            text: "Passport application",
+            hint: {
+              text: "Track your passport application status"
+            }
+          },
+          {
+            value: "benefits",
+            text: "Benefit claim",
+            hint: {
+              text: "Track your benefit claim status"
+            }
+          },
+          {
+            value: "driving-licence",
+            text: "Driving licence application",
+            hint: {
+              text: "Track your driving licence application status"
+            }
+          }
+        ]
+      }) }}
+
+      {{ govukButton({
+        text: "Continue"
+      }) }}
+
+    </form>
+
+    <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+    <h2 class="govuk-heading-m">About this service</h2>
+
+    <p class="govuk-body">This prototype demonstrates how citizens could track and manage the status of their applications for various government services in one place.</p>
+
+    <h3 class="govuk-heading-s">Services included in this prototype:</h3>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>Passport applications</li>
+      <li>Benefit claims</li>
+      <li>Driving licence applications</li>
+    </ul>
+
+    <h3 class="govuk-heading-s">Features demonstrated:</h3>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>Unified tracking interface for multiple services</li>
+      <li>Real-time status updates</li>
+      <li>Clear progress indicators</li>
+      <li>Next steps guidance</li>
+      <li>Contact information when needed</li>
+    </ul>
+
+  </div>
+
+  <div class="govuk-grid-column-one-third">
+
+    <aside class="app-related-items" role="complementary">
+      <h2 class="govuk-heading-m" id="subsection-title">
+        Related content
+      </h2>
+      <nav role="navigation" aria-labelledby="subsection-title">
+        <ul class="govuk-list govuk-!-font-size-16">
+          <li>
+            <a class="govuk-link" href="https://www.gov.uk/track-passport-application">
+              Track your passport application
+            </a>
+          </li>
+          <li>
+            <a class="govuk-link" href="https://www.gov.uk/check-benefits-payment">
+              Check your benefit payment
+            </a>
+          </li>
+          <li>
+            <a class="govuk-link" href="https://www.gov.uk/check-driving-licence">
+              Check your driving licence
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+  </div>
+</div>
+
+{% endblock %}
